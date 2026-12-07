@@ -52,6 +52,14 @@ int main(int argc, char* argv[]) {
 
     if (option == "-i") {
         std::cout << "Open interactive mode..." << std::endl;
+        if (argc > 2) {
+            std::string command = argv[2];
+            if (command == "open") {
+                interactiveOpen();
+            } else if (command == "create") {
+                interectiveCreate();
+            }
+        }
         interactiveMain();
         return 0;
     }
