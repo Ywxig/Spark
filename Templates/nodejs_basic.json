@@ -12,13 +12,17 @@
         "index.js": {},
         "package.json": {},
         "readme.md": {},
-        ".gitignore": {}
+        ".gitignore": {},
+        "Dockerfile": {},
+        ".dockerignore": {}
     },
 
     "FILES": [
         { "name": "index.js", "ctx": "console.log('hello world');" },
         { "name": "package.json", "ctx": "{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"main\": \"index.js\"\n}" },
-        { "name": "readme.md", "ctx": "# Node.js Basic\n\nMinimal Node.js project template." },
-        { "name": ".gitignore", "ctx": "node_modules/\n.env" }
+        { "name": "readme.md", "ctx": "# Node.js Basic\n\nМинимальный шаблон Node.js-проекта.\n\n## Запуск\n\n```\nnode index.js\n```\n\n## Docker\n\n```\ndocker build -t nodejs-basic .\ndocker run --rm nodejs-basic\n```" },
+        { "name": ".gitignore", "ctx": "node_modules/\n.env" },
+        { "name": "Dockerfile", "ctx": "FROM node:20-alpine\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install --omit=dev\n\nCOPY . .\n\nCMD [\"node\", \"index.js\"]" },
+        { "name": ".dockerignore", "ctx": "node_modules/\nnpm-debug.log*\n.git/\n.env\n" }
     ]
 }

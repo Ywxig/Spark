@@ -1,0 +1,28 @@
+{
+    "name": "Express App",
+    "description": "Simple Express application with one route",
+
+    "CONFIGURATION": {
+        "language": "javascript",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "server.js": {},
+        "package.json": {},
+        "Dockerfile": {},
+        ".dockerignore": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "server.js", "ctx": "const express = require('express');\n\nconst app = express();\nconst port = process.env.PORT || 3000;\n\napp.get('/', (req, res) => {\n    res.send('hello world');\n});\n\napp.listen(port, () => {\n    console.log(`Listening on http://localhost:${port}`);\n});" },
+        { "name": "package.json", "ctx": "{\n  \"name\": \"express-app\",\n  \"version\": \"1.0.0\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.19.2\"\n  }\n}" },
+        { "name": "Dockerfile", "ctx": "FROM node:20-alpine\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install --omit=dev\n\nCOPY . .\n\nEXPOSE 3000\n\nCMD [\"npm\", \"start\"]" },
+        { "name": ".dockerignore", "ctx": "node_modules/\nnpm-debug.log*\n.git/\n.env\n" },
+        { "name": "readme.md", "ctx": "# Express App\n\nПростое приложение на Express с одним маршрутом.\n\n## Запуск\n\n```\nnpm install\nnpm start\n```\n\n## Docker\n\n```\ndocker build -t express-app .\ndocker run --rm -p 3000:3000 express-app\n```\n\nПриложение будет доступно по адресу http://localhost:3000" },
+        { "name": ".gitignore", "ctx": "node_modules/\n.env\nnpm-debug.log*\n" }
+    ]
+}

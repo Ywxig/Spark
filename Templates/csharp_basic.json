@@ -1,0 +1,24 @@
+{
+    "name": "C# Basic",
+    "description": "Minimal C# project (.NET)",
+
+    "CONFIGURATION": {
+        "language": "csharp",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "Program.cs": {},
+        "App.csproj": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "Program.cs", "ctx": "using System;\n\nclass Program\n{\n    static void Main(string[] args)\n    {\n        Console.WriteLine(\"hello world\");\n    }\n}" },
+        { "name": "App.csproj", "ctx": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net8.0</TargetFramework>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <Nullable>enable</Nullable>\n  </PropertyGroup>\n</Project>" },
+        { "name": "readme.md", "ctx": "# C# Basic\n\nМинимальный шаблон C#-проекта на .NET.\n\n## Запуск\n\n```\ndotnet run\n```" },
+        { "name": ".gitignore", "ctx": "bin/\nobj/\n*.user\n" }
+    ]
+}
