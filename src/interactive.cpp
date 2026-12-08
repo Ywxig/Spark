@@ -135,7 +135,8 @@ void interactiveMain() {
         std::cout << echo("<cyan> spark> <reset>");
 
         if (!std::getline(std::cin, input) || input == "exit") {
-            break;
+            //break;
+            exit(0);
         }
 
         handle_command(input);
