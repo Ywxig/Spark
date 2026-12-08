@@ -8,21 +8,11 @@
 #include "src/includes/solutions.hpp"
 #include "src/includes/interactive.hpp"
 
-// spark open <target>            - открыть решение
-// spark ls [t]                   - показать решения или шаблоны
-// spark create <name> <template> - создать решение
-// spark del <name>               - удалить решение
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cout << echo(
-            "Usage: " + std::string(argv[0]) + " <option> [args...]\n"
-            "Options:\n"
-            " <yellow> open <reset> <target>             Open a solution\n"
-            " <yellow> ls <reset> [t]                    List solutions or templates\n"
-            " <yellow> create <reset> <name> <template>  Create a solution\n"
-            " <yellow> del <reset> <name>                Delete a solution") << '\n';
-        return 1;
+        // если нет аргументов то пусть spark откроет интерактивный режим
+        interactiveMain();
     }
 
     const std::string option = argv[1];
@@ -64,7 +54,19 @@ int main(int argc, char* argv[]) {
         return 0;
     }
 
-    if (option != "open" && option != "ls" && option != "create" && option != "del") {
+    if (option == "help" || option == "-h") {
+        std::cout << echo(
+            "Usage: " + std::string(argv[0]) + " <option> [args...]\n"
+            "Options:\n"
+            " <yellow> open <reset> <target>             Open a solution\n"
+            " <yellow> ls <reset> [t]                    List solutions or templates\n"
+            " <yellow> create <reset> <name> <template>  Create a solution\n"
+            " <yellow> del <reset> <name>                Delete a solution\n"
+            " <yellow> -i <operation>                    Execute operation in interactive mode\n") << '\n';
+        return 1;
+    }
+
+    else {
         std::cout << "Unknown option: " << option << '\n';
         return 1;
     }
