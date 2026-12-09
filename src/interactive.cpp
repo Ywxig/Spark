@@ -16,7 +16,7 @@
 
 namespace fs = std::filesystem;
 
-const AppConfig config = load_app_config();
+// const AppConfig config = load_app_config();
 
 void clearScreen() {
     std::cout << "\033c" << std::flush;

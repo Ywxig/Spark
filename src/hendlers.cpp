@@ -14,6 +14,8 @@
 
 using namespace std;
 
+const AppConfig CONFIG = load_app_config();
+
 // Разбивает строку команды на токены по пробелам.
 static vector<string> tokenize(const string& command) {
     vector<string> tokens;
@@ -141,7 +143,6 @@ int handle_command(const string& command) {
     }
 
     try {
-        const AppConfig config = load_app_config();
 
         // Подменяем псевдоним (например, "ls" -> "list", "del"/"rm" -> "delete")
         auto placeholder = config.raw_json;

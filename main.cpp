@@ -61,8 +61,8 @@ int main(int argc, char* argv[]) {
             " <yellow> list <reset> [template]           List solutions or templates\n"
             " <yellow> create <reset> <name> <template>  Create a solution\n"
             " <yellow> delete <reset> <name>             Delete a solution\n"
-            " <yellow> import <operation>                Import dir with files as template for using in future\n"
-            " <yellow> -i <operation>                    Execute operation in interactive mode\n") << '\n';
+            " <yellow> import <reset> <operation>        Import dir with files as template for using in future\n"
+            " <yellow> -i <reset> <operation>            Execute operation in interactive mode\n") << '\n';
         return 1;
     }
 
