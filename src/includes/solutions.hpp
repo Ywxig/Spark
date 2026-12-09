@@ -10,6 +10,9 @@ struct AppConfig {
     std::filesystem::path solutions_dir;
     std::filesystem::path templates_dir;
     std::string open_cmd;
+    // Исходный config.json целиком: нужен для необязательных секций,
+    // например "aliases".
+    nlohmann::json raw_json;
 };
 
 // Объявляем пространство имен Config в заголовке

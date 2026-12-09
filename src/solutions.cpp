@@ -123,6 +123,7 @@ AppConfig load_app_config() {
     config.solutions_dir = data["SOLUTION_DIR"].get<std::string>();
     config.templates_dir = data["CODE_TEMPLATE_DIR"].get<std::string>();
     config.open_cmd = data.value("OPEN_IN_IDE_CMD", "xdg-open");
+    config.raw_json = data;
     return config;
 }
 

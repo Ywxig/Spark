@@ -86,34 +86,71 @@ static int handle_del(const AppConfig& config, const std::vector<std::string>& t
     return 0;
 }
 
+
+static std::string resolve_command(const nlohmann::json& config_json, const std::string& token) {
+    if (!config_json.contains("aliases") || config_json.at("aliases").is_null()) {
+        return token;
+    }
+
+    const auto& aliases = config_json.at("aliases");
+    if (!aliases.is_object()) {
+        throw std::runtime_error("Expected JSON object at 'aliases'");
+    }
+
+    // Если токен уже является канонической командой
+    if (aliases.contains(token)) {
+        return token;
+    }
+
+    // Ищем токен внутри массива псевдонимов каждой команды
+    for (auto it = aliases.begin(); it != aliases.end(); ++it) {
+        const std::string& canonical = it.key();
+        const auto& alias_list = it.value();
+
+        if (!alias_list.is_array()) {
+            throw std::runtime_error("Expected JSON array for aliases of '" + canonical + "'");
+        }
+
+        for (const auto& alias : alias_list) {
+            if (alias.is_string() && alias.get<std::string>() == token) {
+                return canonical;
+            }
+        }
+    }
+
+    return token;
+}
+
+
 int handle_command(const std::string& command) {
-    const std::vector<std::string> tokens = tokenize(command);
+    std::vector<std::string> tokens = tokenize(command);
     if (tokens.empty()) {
         return 0;
     }
 
-    const std::string& option = tokens[0];
-
-    // if (option != "open" && option != "ls" && option != "create" && option != "del") {
-    //     std::cout << "Unknown command: " << option << '\n';
-    //     return 1;
-    // }
-
     try {
         const AppConfig config = load_app_config();
 
-        if (option == "open") {
+        // Подменяем псевдоним (например, "ls" -> "list", "del"/"rm" -> "delete")
+        auto placeholder = config.raw_json;
+        tokens[0] = resolve_command(placeholder, tokens[0]);
+        const std::string& cmd = tokens[0];
+
+        if (cmd == "open") {
             return handle_open(config, tokens);
         }
-        if (option == "ls") {
+        if (cmd == "list") {
             return handle_ls(config, tokens);
         }
-        if (option == "create") {
+        if (cmd == "create") {
             return handle_create(config, tokens);
         }
-        if (option == "del") {
+        if (cmd == "delete") {
             return handle_del(config, tokens);
-        } else {return 1;}
+        }
+
+        std::cout << echo("<red>Unknown command:<reset> " + cmd) << '\n';
+        return 1;
     } catch (const std::exception& error) {
         std::cout << echo(error.what()) << '\n';
         return 1;
