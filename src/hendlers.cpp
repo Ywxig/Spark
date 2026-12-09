@@ -94,10 +94,10 @@ int handle_command(const std::string& command) {
 
     const std::string& option = tokens[0];
 
-    if (option != "open" && option != "ls" && option != "create" && option != "del") {
-        std::cout << "Unknown command: " << option << '\n';
-        return 1;
-    }
+    // if (option != "open" && option != "ls" && option != "create" && option != "del") {
+    //     std::cout << "Unknown command: " << option << '\n';
+    //     return 1;
+    // }
 
     try {
         const AppConfig config = load_app_config();
@@ -111,8 +111,9 @@ int handle_command(const std::string& command) {
         if (option == "create") {
             return handle_create(config, tokens);
         }
-
-        return handle_del(config, tokens);
+        if (option == "del") {
+            return handle_del(config, tokens);
+        } else {return 1;}
     } catch (const std::exception& error) {
         std::cout << echo(error.what()) << '\n';
         return 1;

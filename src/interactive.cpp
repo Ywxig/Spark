@@ -27,7 +27,6 @@ std::vector<std::string> list_entries(const std::string& dir_path) {
 
     std::error_code ec;
     if (!fs::is_directory(dir_path, ec)) {
-        std::cerr << "Не директория или нет доступа: " << dir_path << '\n';
         return entries;
     }
 
@@ -135,7 +134,6 @@ void interactiveMain() {
         std::cout << echo("<cyan> spark> <reset>");
 
         if (!std::getline(std::cin, input) || input == "exit") {
-            //break;
             exit(0);
         }
 

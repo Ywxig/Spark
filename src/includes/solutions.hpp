@@ -3,7 +3,7 @@
 #include <filesystem>
 #include <string>
 #include <vector>
-#include "json.hpp"
+#include "json_extern.hpp"
 
 // Настройки приложения из config.json рядом с исполняемым файлом.
 struct AppConfig {
