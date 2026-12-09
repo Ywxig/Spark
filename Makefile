@@ -11,8 +11,8 @@ LIBJSON  := $(DIST_DIR)/libjson.a
 JSON_OBJ := $(DIST_DIR)/json_lib.o
 JSON_SRC := src/json_lib.cpp
 
-SRCS     := main.cpp $(filter-out $(JSON_SRC),$(wildcard src/*.cpp))
-HDRS     := $(wildcard $(INCL_DIR)/*.hpp)
+SRCS     := main.cpp $(filter-out $(JSON_SRC),$(wildcard src/*.cpp src/core/*.cpp))
+HDRS     := $(wildcard $(INCL_DIR)/*.hpp src/core/includes/*.hpp)
 
 JSON_HPP := $(INCL_DIR)/json.hpp
 

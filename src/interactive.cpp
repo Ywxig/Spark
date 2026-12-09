@@ -8,7 +8,7 @@
 
 #include "includes/colorise.hpp"
 #include "includes/hendlers.hpp"
-#include "includes/solutions.hpp"
+#include "core/includes/solutions.hpp"
 
 #include <filesystem>
 #include <string>

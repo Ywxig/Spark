@@ -14,15 +14,46 @@ SolutionD/
 ├── Makefile
 ├── Templates/               # JSON-шаблоны
 ├── src/
-│   ├── solutions.cpp        # работа с решениями и шаблонами
+│   ├── core/
+│   │   ├── includes/
+│   │   │   ├── config.hpp       # AppConfig, executable_dir, load_app_config
+│   │   │   ├── fs_utils.hpp     # файловая система и чтение JSON
+│   │   │   ├── templates.hpp    # шаблоны и импорт каталога
+│   │   │   └── solutions.hpp    # решения (создание, открытие, удаление)
+│   │   ├── config.cpp
+│   │   ├── fs_utils.cpp
+│   │   ├── templates.cpp
+│   │   └── solutions.cpp
+│   ├── hendlers.cpp         # обработчики CLI-команд
+│   ├── interactive.cpp      # интерактивный режим
 │   ├── colorise.cpp         # раскраска вывода
 │   ├── config.json          # конфигурация приложения
 │   └── includes/
-│       ├── solutions.hpp
 │       ├── colorise.hpp
+│       ├── hendlers.hpp
+│       ├── interactive.hpp
 │       └── json.hpp
 └── dist/                    # результат сборки
 ```
+
+## Модули ядра
+
+`solutions.cpp` разделён на независимые модули в `src/core/`:
+
+| Модуль | Ответственность |
+|---|---|
+| `config` | `AppConfig`, `Config::executable_dir()`, `load_app_config()` |
+| `fs_utils` | `read_json`, `read_file`, `validate_name`, `safe_path`, `list_entries`, `read_description` |
+| `templates` | `list_templates`, `template_description`, `import_dir_as_template` |
+| `solutions` | `list_solutions`, `solution_description`, `create_solution`, `open_solution`, `delete_solution` |
+
+Заголовки модулей находятся в `src/core/includes/`. Общие заголовки
+(`colorise.hpp`, `hendlers.hpp`, `interactive.hpp`, `json_extern.hpp`) остаются
+в `src/includes/`.
+
+Слой ядра не зависит от CLI: команды разбираются в `src/hendlers.cpp`,
+интерактивный режим реализован в `src/interactive.cpp`, а `main.cpp` только
+запускает нужный режим.
 
 ## Конфигурация
 
@@ -88,10 +119,14 @@ make            # собрать проект
 | Команда | Действие |
 |---|---|
 | `./dist/main open <name>` | Открыть решение в IDE |
-| `./dist/main ls` | Показать решения |
-| `./dist/main ls t` | Показать шаблоны |
+| `./dist/main list` | Показать решения |
+| `./dist/main list template` | Показать шаблоны |
 | `./dist/main create <name> <template>` | Создать решение |
-| `./dist/main del <name>` | Удалить решение |
+| `./dist/main delete <name>` | Удалить решение |
+| `./dist/main import <dir>` | Импортировать каталог как JSON-шаблон |
+
+Псевдонимы команд задаются в `config.json` в секции `aliases`, например
+`ls` → `list`, `del`/`rm` → `delete`.
 
 Пример:
 
@@ -122,6 +157,7 @@ struct AppConfig {
     std::filesystem::path solutions_dir;
     std::filesystem::path templates_dir;
     std::string open_cmd;
+    nlohmann::json raw_json; // весь config.json (для необязательных секций)
 };
 
 AppConfig load_app_config();
@@ -135,9 +171,15 @@ std::string template_description(const AppConfig& config, const std::string& nam
 void create_solution(const AppConfig& config, const std::string& name, const std::string& template_name);
 void open_solution(const AppConfig& config, const std::string& name);
 void delete_solution(const AppConfig& config, const std::string& name);
+
+std::string read_file(const std::filesystem::path& path);
+nlohmann::json read_json(const std::filesystem::path& path, const char* not_found_error, const char* parse_error);
+void import_dir_as_template(const AppConfig& config, const std::filesystem::path& dir);
 ```
 
-Все CLI-команды реализованы прямо в `main()`. Отдельных обработчиков (`handlers`) нет.
+`read_file`, `read_json`, `validate_name`, `safe_path`, `list_entries` и
+`read_description` объявлены в `fs_utils.hpp` и доступны в пространстве имён
+`Config`.
 
 ## Ошибки
 

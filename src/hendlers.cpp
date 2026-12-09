@@ -8,7 +8,9 @@
 #include <filesystem>
 
 #include "includes/colorise.hpp"
-#include "includes/solutions.hpp"
+#include "core/includes/config.hpp"
+#include "core/includes/templates.hpp"
+#include "core/includes/solutions.hpp"
 
 using namespace std;
 

@@ -4,7 +4,7 @@
 
 #include "src/includes/colorise.hpp"
 #include "src/includes/hendlers.hpp"
-#include "src/includes/solutions.hpp"
+#include "src/core/includes/config.hpp"
 #include "src/includes/interactive.hpp"
 
 
@@ -58,9 +58,10 @@ int main(int argc, char* argv[]) {
             "Usage: " + std::string(argv[0]) + " <option> [args...]\n"
             "Options:\n"
             " <yellow> open <reset> <target>             Open a solution\n"
-            " <yellow> ls <reset> [t]                    List solutions or templates\n"
+            " <yellow> list <reset> [template]           List solutions or templates\n"
             " <yellow> create <reset> <name> <template>  Create a solution\n"
-            " <yellow> del <reset> <name>                Delete a solution\n"
+            " <yellow> delete <reset> <name>             Delete a solution\n"
+            " <yellow> import <operation>                Import dir with files as template for using in future\n"
             " <yellow> -i <operation>                    Execute operation in interactive mode\n") << '\n';
         return 1;
     }
