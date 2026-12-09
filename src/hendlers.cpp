@@ -1,6 +1,8 @@
 #include "includes/hendlers.hpp"
 
+#include <cstdlib>
 #include <exception>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -13,8 +15,6 @@
 #include "core/includes/solutions.hpp"
 
 using namespace std;
-
-const AppConfig CONFIG = load_app_config();
 
 // Разбивает строку команды на токены по пробелам.
 static vector<string> tokenize(const string& command) {
@@ -101,6 +101,36 @@ static int handle_import(const AppConfig& config, const vector<string>& tokens) 
     return 0;
 }
 
+static int handle_config(const AppConfig& config, const vector<string>& tokens) {
+    if (tokens.size() < 2) {
+        cout << "Error: config requires a mode: view or open.\n";
+        return 1;
+    }
+
+    const string& mode = tokens[1];
+    const filesystem::path path = Config::executable_dir() / "config.json";
+
+    if (mode == "view") {
+        ifstream file(path);
+        if (!file) {
+            cout << echo("<red>Cannot read config:<reset> " + path.string()) << '\n';
+            return 1;
+        }
+
+        cout << file.rdbuf();
+        return 0;
+    }
+
+    if (mode == "open") {
+        cout << echo("Opening config in editor...") << '\n';
+        std::system((config.open_cmd + " " + path.string()).c_str());
+        return 0;
+    }
+
+    cout << "Error: unknown config mode '" << mode << "'. Use view or open.\n";
+    return 1;
+}
+
 static string resolve_command(const nlohmann::json& config_json, const string& token) {
     if (!config_json.contains("aliases") || config_json.at("aliases").is_null()) {
         return token;
@@ -143,6 +173,7 @@ int handle_command(const string& command) {
     }
 
     try {
+        const AppConfig config = load_app_config();
 
         // Подменяем псевдоним (например, "ls" -> "list", "del"/"rm" -> "delete")
         auto placeholder = config.raw_json;
@@ -163,6 +194,9 @@ int handle_command(const string& command) {
         }
         if (cmd == "import") {
             return handle_import(config, tokens);
+        }
+        if (cmd == "config") {
+            return handle_config(config, tokens);
         }
 
         cout << echo("<red>Unknown command:<reset> " + cmd) << '\n';
