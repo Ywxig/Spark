@@ -66,11 +66,6 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    else {
-        std::cout << "Unknown option: " << option << '\n';
-        return 1;
-    }
-
     // Собираем команду обратно в строку и отдаём единому обработчику.
     std::string command = option;
     for (int i = 2; i < argc; ++i) {
@@ -78,5 +73,11 @@ int main(int argc, char* argv[]) {
         command += argv[i];
     }
 
-    return handle_command(command);
+    if (handle_command(command) == 1) {
+        std::cout << "Unknown option: " << option << '\n';
+        return 1;
+    }
+
+    exit(0);
+
 }
