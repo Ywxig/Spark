@@ -1,0 +1,22 @@
+{
+    "name": "Scala Basic",
+    "description": "Minimal Scala project",
+
+    "CONFIGURATION": {
+        "language": "scala",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "Main.scala": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "Main.scala", "ctx": "object Main {\n  def main(args: Array[String]): Unit = {\n    println(\"hello world\")\n  }\n}" },
+        { "name": "readme.md", "ctx": "# Scala Basic\n\nМинимальный шаблон Scala-проекта.\n\n## Запуск\n\n```\nscala Main.scala\n```" },
+        { "name": ".gitignore", "ctx": "*.class\ntarget/\n.bsp/\n.idea/\n" }
+    ]
+}

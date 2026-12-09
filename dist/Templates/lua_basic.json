@@ -1,0 +1,22 @@
+{
+    "name": "Lua Basic",
+    "description": "Minimal Lua script",
+
+    "CONFIGURATION": {
+        "language": "lua",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "main.lua": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "main.lua", "ctx": "print(\"hello world\")" },
+        { "name": "readme.md", "ctx": "# Lua Basic\n\nМинимальный шаблон Lua-скрипта.\n\n## Запуск\n\n```\nlua main.lua\n```" },
+        { "name": ".gitignore", "ctx": "*.luac\n" }
+    ]
+}

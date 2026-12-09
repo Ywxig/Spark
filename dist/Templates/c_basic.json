@@ -1,0 +1,24 @@
+{
+    "name": "C Basic",
+    "description": "Minimal C project",
+
+    "CONFIGURATION": {
+        "language": "c",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "main.c": {},
+        "Makefile": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "main.c", "ctx": "#include <stdio.h>\n\nint main(void) {\n    printf(\"hello world\\n\");\n    return 0;\n}" },
+        { "name": "Makefile", "ctx": "CC = cc\nCFLAGS = -Wall -Wextra -O2\n\nall: main\n\nmain: main.c\n\t$(CC) $(CFLAGS) -o main main.c\n\nrun: all\n\t./main\n\nclean:\n\trm -f main" },
+        { "name": "readme.md", "ctx": "# C Basic\n\nМинимальный шаблон C-проекта.\n\n## Сборка и запуск\n\n```\nmake\nmake run\n```" },
+        { "name": ".gitignore", "ctx": "main\n*.o\n*.out\n" }
+    ]
+}

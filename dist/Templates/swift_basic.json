@@ -1,0 +1,22 @@
+{
+    "name": "Swift Basic",
+    "description": "Minimal Swift project",
+
+    "CONFIGURATION": {
+        "language": "swift",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "main.swift": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "main.swift", "ctx": "print(\"hello world\")" },
+        { "name": "readme.md", "ctx": "# Swift Basic\n\nМинимальный шаблон Swift-проекта.\n\n## Запуск\n\n```\nswift main.swift\n```" },
+        { "name": ".gitignore", "ctx": ".build/\n*.xcodeproj\n.DS_Store\n" }
+    ]
+}

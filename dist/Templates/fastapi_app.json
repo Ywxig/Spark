@@ -1,0 +1,28 @@
+{
+    "name": "FastAPI App",
+    "description": "Simple FastAPI application with one route",
+
+    "CONFIGURATION": {
+        "language": "python",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "app.py": {},
+        "requirements.txt": {},
+        "Dockerfile": {},
+        ".dockerignore": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "app.py", "ctx": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get('/')\ndef index():\n    return {'message': 'hello world'}" },
+        { "name": "requirements.txt", "ctx": "fastapi\nuvicorn[standard]\n" },
+        { "name": "Dockerfile", "ctx": "FROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]" },
+        { "name": ".dockerignore", "ctx": "__pycache__/\n*.pyc\n.venv/\nvenv/\n.git/\n.env\n" },
+        { "name": "readme.md", "ctx": "# FastAPI App\n\nПростое приложение на FastAPI с одним маршрутом.\n\n## Запуск\n\n```\npython -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\nuvicorn app:app --reload\n```\n\n## Docker\n\n```\ndocker build -t fastapi-app .\ndocker run --rm -p 8000:8000 fastapi-app\n```\n\nПриложение будет доступно по адресу http://localhost:8000\n\nДокументация API: http://localhost:8000/docs" },
+        { "name": ".gitignore", "ctx": "__pycache__/\n*.pyc\n.venv/\nvenv/\n.env\n" }
+    ]
+}

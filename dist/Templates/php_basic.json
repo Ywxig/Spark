@@ -11,12 +11,16 @@
     "TREE": {
         "index.php": {},
         "readme.md": {},
-        ".gitignore": {}
+        ".gitignore": {},
+        "Dockerfile": {},
+        ".dockerignore": {}
     },
 
     "FILES": [
         { "name": "index.php", "ctx": "<?php\n\necho \"hello world\";\n" },
-        { "name": "readme.md", "ctx": "# PHP Basic\n\nМинимальный шаблон PHP-скрипта.\n\n## Запуск\n\n```\nphp -S localhost:8000\n```\n\nи открыть http://localhost:8000 в браузере." },
-        { "name": ".gitignore", "ctx": "vendor/\n.env\n*.log" }
+        { "name": "readme.md", "ctx": "# PHP Basic\n\nМинимальный шаблон PHP-скрипта.\n\n## Запуск\n\n```\nphp -S localhost:8000\n```\n\nи открыть http://localhost:8000 в браузере.\n\n## Docker\n\n```\ndocker build -t php-basic .\ndocker run --rm -p 8000:80 php-basic\n```\n\nПриложение будет доступно по адресу http://localhost:8000" },
+        { "name": ".gitignore", "ctx": "vendor/\n.env\n*.log" },
+        { "name": "Dockerfile", "ctx": "FROM php:8.3-apache\n\nCOPY . /var/www/html/\n\nEXPOSE 80" },
+        { "name": ".dockerignore", "ctx": "vendor/\n.git/\n.env\n*.log\n" }
     ]
 }

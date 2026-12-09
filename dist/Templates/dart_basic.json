@@ -1,0 +1,24 @@
+{
+    "name": "Dart Basic",
+    "description": "Minimal Dart project",
+
+    "CONFIGURATION": {
+        "language": "dart",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "main.dart": {},
+        "pubspec.yaml": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "main.dart", "ctx": "void main() {\n  print('hello world');\n}" },
+        { "name": "pubspec.yaml", "ctx": "name: my_app\ndescription: Minimal Dart project\nversion: 1.0.0\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'" },
+        { "name": "readme.md", "ctx": "# Dart Basic\n\nМинимальный шаблон Dart-проекта.\n\n## Запуск\n\n```\ndart run\n```" },
+        { "name": ".gitignore", "ctx": ".dart_tool/\nbuild/\n.packages\npubspec.lock\n" }
+    ]
+}

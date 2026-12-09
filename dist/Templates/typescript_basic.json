@@ -15,14 +15,18 @@
         ".gitignore": {},
         "src": {
             "index.ts": {}
-        }
+        },
+        "Dockerfile": {},
+        ".dockerignore": {}
     },
 
     "FILES": [
         { "name": "package.json", "ctx": "{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\",\n    \"dev\": \"ts-node src/index.ts\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.4.0\",\n    \"ts-node\": \"^10.9.0\",\n    \"@types/node\": \"^20.0.0\"\n  }\n}" },
         { "name": "tsconfig.json", "ctx": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"CommonJS\",\n    \"outDir\": \"dist\",\n    \"rootDir\": \"src\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}" },
-        { "name": "index.ts", "ctx": "const message: string = 'hello world';\nconsole.log(message);" },
-        { "name": "readme.md", "ctx": "# TypeScript Basic\n\nMinimal Node.js project template in TypeScript.\n\n## Running\n\n```\nnpm install\nnpm run dev\n```" },
-        { "name": ".gitignore", "ctx": "node_modules/\ndist/\n.env" }
+        { "name": "src/index.ts", "ctx": "const message: string = 'hello world';\nconsole.log(message);" },
+        { "name": "readme.md", "ctx": "# TypeScript Basic\n\nМинимальный шаблон Node.js-проекта на TypeScript.\n\n## Запуск\n\n```\nnpm install\nnpm run dev\n```\n\n## Docker\n\n```\ndocker build -t typescript-basic .\ndocker run --rm typescript-basic\n```" },
+        { "name": ".gitignore", "ctx": "node_modules/\ndist/\n.env" },
+        { "name": "Dockerfile", "ctx": "FROM node:20-alpine AS build\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install\n\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm install --omit=dev\n\nCOPY --from=build /app/dist ./dist\n\nCMD [\"node\", \"dist/index.js\"]" },
+        { "name": ".dockerignore", "ctx": "node_modules/\ndist/\n.git/\n.env\n" }
     ]
 }

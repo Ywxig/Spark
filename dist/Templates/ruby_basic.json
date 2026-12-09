@@ -1,0 +1,24 @@
+{
+    "name": "Ruby Basic",
+    "description": "Minimal Ruby project",
+
+    "CONFIGURATION": {
+        "language": "ruby",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "main.rb": {},
+        "Gemfile": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "main.rb", "ctx": "puts 'hello world'" },
+        { "name": "Gemfile", "ctx": "source 'https://rubygems.org'\n\n# gem 'rails'\n" },
+        { "name": "readme.md", "ctx": "# Ruby Basic\n\nМинимальный шаблон Ruby-проекта.\n\n## Запуск\n\n```\nruby main.rb\n```" },
+        { "name": ".gitignore", "ctx": ".bundle/\nvendor/bundle/\n*.gem\n" }
+    ]
+}

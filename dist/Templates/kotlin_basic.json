@@ -1,0 +1,22 @@
+{
+    "name": "Kotlin Basic",
+    "description": "Minimal Kotlin project",
+
+    "CONFIGURATION": {
+        "language": "kotlin",
+        "version": "1.0",
+        "author": ""
+    },
+
+    "TREE": {
+        "Main.kt": {},
+        "readme.md": {},
+        ".gitignore": {}
+    },
+
+    "FILES": [
+        { "name": "Main.kt", "ctx": "fun main() {\n    println(\"hello world\")\n}" },
+        { "name": "readme.md", "ctx": "# Kotlin Basic\n\nМинимальный шаблон Kotlin-проекта.\n\n## Сборка и запуск\n\n```\nkotlinc Main.kt -include-runtime -d main.jar\njava -jar main.jar\n```" },
+        { "name": ".gitignore", "ctx": "*.jar\n*.class\nbuild/\n.idea/\n*.iml\n" }
+    ]
+}

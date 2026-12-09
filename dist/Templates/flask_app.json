@@ -18,15 +18,19 @@
         },
         "static": {
             "style.css": {}
-        }
+        },
+        "Dockerfile": {},
+        ".dockerignore": {}
     },
 
     "FILES": [
         { "name": "app.py", "ctx": "from flask import Flask, render_template\n\napp = Flask(__name__)\n\n@app.route('/')\ndef index():\n    return render_template('index.html')\n\nif __name__ == '__main__':\n    app.run(debug=True)" },
-        { "name": "requirements.txt", "ctx": "flask" },
+        { "name": "requirements.txt", "ctx": "flask\ngunicorn" },
         { "name": ".gitignore", "ctx": "__pycache__/\n*.pyc\nvenv/\n.env" },
-        { "name": "readme.md", "ctx": "# Flask App\n\nBasic Flask application template." },
-        { "name": "index.html", "ctx": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Flask App</title>\n</head>\n<body>\n    <h1>Hello, Flask!</h1>\n</body>\n</html>" },
-        { "name": "style.css", "ctx": "body { font-family: sans-serif; }" }
+        { "name": "readme.md", "ctx": "# Flask App\n\nПростой шаблон приложения на Flask.\n\n## Запуск\n\n```\npython -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\nflask --app app run\n```\n\n## Docker\n\n```\ndocker build -t flask-app .\ndocker run --rm -p 5000:5000 flask-app\n```\n\nПриложение будет доступно по адресу http://localhost:5000" },
+        { "name": "templates/index.html", "ctx": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Flask App</title>\n</head>\n<body>\n    <h1>Hello, Flask!</h1>\n</body>\n</html>" },
+        { "name": "static/style.css", "ctx": "body { font-family: sans-serif; }" },
+        { "name": "Dockerfile", "ctx": "FROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 5000\n\nCMD [\"gunicorn\", \"--bind\", \"0.0.0.0:5000\", \"app:app\"]" },
+        { "name": ".dockerignore", "ctx": "__pycache__/\n*.pyc\n.venv/\nvenv/\n.git/\n.env\n" }
     ]
 }
