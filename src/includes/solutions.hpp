@@ -31,3 +31,5 @@ std::string template_description(const AppConfig& config, const std::string& nam
 void create_solution(const AppConfig& config, const std::string& name, const std::string& template_name);
 void open_solution(const AppConfig& config, const std::string& name);
 void delete_solution(const AppConfig& config, const std::string& name);
+
+void import_dir_as_template(const AppConfig& config, const std::filesystem::path& dir);
