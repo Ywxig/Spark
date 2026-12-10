@@ -57,14 +57,14 @@ int main(int argc, char* argv[]) {
         std::cout << echo(
             "Usage: " + std::string(argv[0]) + " <option> [args...]\n"
             "Options:\n"
-            " <yellow> open <reset> <target>             Open a solution\n"
-            " <yellow> list <reset> [template]           List solutions or templates\n"
-            " <yellow> create <reset> <name> <template>  Create a solution\n"
-            " <yellow> delete <reset> <name>             Delete a solution\n"
-            " <yellow> import <reset> <operation>        Import dir with files as template for using in future\n"
-            " <yellow> config <reset> [open | view]      Open or View config file\n"
-            " <yellow> gen <reset> <generator> <destination> [placeholder=value...]  Generate code from a template\n"
-            " <yellow> -i <reset> <operation>            Execute operation in interactive mode\n") << '\n';
+            " <yellow> open <reset> <target>                                              Open a solution\n"
+            " <yellow> list <reset> [template]                                            List solutions or templates\n"
+            " <yellow> create <reset> <name> <template>                                   Create a solution\n"
+            " <yellow> delete <reset> <name>                                              Delete a solution\n"
+            " <yellow> import <reset> <operation>                                         Import dir with files as template for using in future\n"
+            " <yellow> config <reset> [open | view]                                       Open or View config file\n"
+            " <yellow> scaffold <reset> <generator> <destination> [placeholder=value...]  Generate code from a template\n"
+            " <yellow> -i <reset> <operation>                                             Execute operation in interactive mode\n") << '\n';
         return 1;
     }
 
