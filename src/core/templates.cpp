@@ -13,6 +13,7 @@ namespace fs = std::filesystem;
 
 using namespace Config;
 
+
 std::vector<std::string> list_templates(const AppConfig& config) {
     return list_entries(config.templates_dir, false);
 }

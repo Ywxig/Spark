@@ -13,6 +13,7 @@
 #include "core/includes/config.hpp"
 #include "core/includes/templates.hpp"
 #include "core/includes/solutions.hpp"
+#include "core/includes/generator.hpp"
 
 using namespace std;
 
@@ -165,6 +166,89 @@ static string resolve_command(const nlohmann::json& config_json, const string& t
     return token;
 }
 
+// Ищет корень решения: каталог, в котором лежит _src_.
+// Работает и когда команда запущена из _src_, и когда из его подкаталогов.
+static filesystem::path solution_root() {
+    filesystem::path dir = filesystem::current_path();
+
+    for (filesystem::path p = dir; !p.empty(); p = p.parent_path()) {
+        if (p.filename() == "_src_") {
+            return p.parent_path();
+        }
+        if (filesystem::is_directory(p / "_src_")) {
+            return p;
+        }
+        if (p == p.parent_path()) {
+            break;
+        }
+    }
+
+    return dir;
+}
+
+static int handle_scaffold(const vector<string>& tokens) {
+    if (tokens.size() < 3) {
+        cout << "Error: gen requires <generator> <destination> [placeholder=value ...].\n";
+        return 1;
+    }
+
+    const string& generator_name = tokens[1];
+    const string& destination_arg = tokens[2];
+
+    // Собираем все пары <плейсхолдер>=<значение>.
+    // Пример: :name=Ywxig -> params[":name"] = "Ywxig"
+    Generator::Params params;
+    for (size_t i = 3; i < tokens.size(); ++i) {
+        Generator::pairOfPlaceholderValue pair = Generator::get_pair(tokens[i]);
+
+        string key = pair.placeholder;
+        if (key.empty()) {
+            throw runtime_error("Empty name of placeholder: " + tokens[i]);
+        }
+        if (key.front() != ':') {
+            key.insert(key.begin(), ':');
+        }
+
+        params[key] = pair.value;
+    }
+
+    const filesystem::path generator = solution_root() / generator_name;
+    if (!filesystem::is_regular_file(generator)) {
+        throw runtime_error("ERROR_GENERATOR_NOT_FOUND: " + generator.string());
+    }
+
+    // Плейсхолдеры можно использовать и в пути назначения,
+    // например: src/:name.cpp
+    const string destination = Generator::render(destination_arg, params);
+
+    filesystem::path dest(destination);
+    if (dest.is_relative()) {
+        dest = filesystem::current_path() / dest;
+    }
+
+    // Если передан существующий каталог или путь заканчивается на '/',
+    // используем имя генератора как имя файла (срезав .tpl/.tmpl/.template).
+    error_code ec;
+    bool dest_is_dir = filesystem::is_directory(dest, ec) ||
+                       (!destination.empty() &&
+                        (destination.back() == '/' || destination.back() == '\\'));
+
+    if (dest_is_dir) {
+        string file_name = generator.filename().string();
+        for (const string& suffix : {string(".tpl"), string(".tmpl"), string(".template")}) {
+            if (file_name.size() > suffix.size() &&
+                file_name.compare(file_name.size() - suffix.size(), suffix.size(), suffix) == 0) {
+                file_name.erase(file_name.size() - suffix.size());
+                break;
+            }
+        }
+        dest /= file_name;
+    }
+
+    Generator::scaffold_file(generator, dest, params);
+    cout << echo("Generated: " + dest.string()) << '\n';
+    return 0;
+}
 
 int handle_command(const string& command) {
     vector<string> tokens = tokenize(command);
@@ -197,6 +281,9 @@ int handle_command(const string& command) {
         }
         if (cmd == "config") {
             return handle_config(config, tokens);
+        }
+        if (cmd == "scaffold") {
+            return handle_scaffold(tokens);
         }
 
         cout << echo("<red>Unknown command:<reset> " + cmd) << '\n';
