@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "../../includes/json_extern.hpp"
+#include "json_extern.hpp"
 
 // Вспомогательные функции для работы с файловой системой и JSON.
 namespace Config {
