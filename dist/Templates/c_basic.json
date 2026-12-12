@@ -15,6 +15,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "/* :description */\n:return_type :name(:params)\n{\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.c", "ctx": "#include <stdio.h>\n\nint main(void) {\n    printf(\"hello world\\n\");\n    return 0;\n}" },
         { "name": "Makefile", "ctx": "CC = cc\nCFLAGS = -Wall -Wextra -O2\n\nall: main\n\nmain: main.c\n\t$(CC) $(CFLAGS) -o main main.c\n\nrun: all\n\t./main\n\nclean:\n\trm -f main" },

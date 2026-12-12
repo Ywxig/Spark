@@ -212,7 +212,7 @@ static int handle_scaffold(const vector<string>& tokens) {
         params[key] = pair.value;
     }
 
-    const filesystem::path generator = solution_root() / generator_name;
+    const filesystem::path generator = solution_root() / "components" /  generator_name;
     if (!filesystem::is_regular_file(generator)) {
         throw runtime_error("ERROR_GENERATOR_NOT_FOUND: " + generator.string());
     }

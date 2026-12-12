@@ -14,6 +14,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nfunc :name(:params) -> :return_type {\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.swift", "ctx": "print(\"hello world\")" },
         { "name": "readme.md", "ctx": "# Swift Basic\n\nМинимальный шаблон Swift-проекта.\n\n## Запуск\n\n```\nswift main.swift\n```" },

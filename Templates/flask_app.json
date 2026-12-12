@@ -8,6 +8,21 @@
         "author": ""
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "def :name(:params) -> :return_type:\n    \"\"\":description\"\"\"\n    :body\n"
+        },
+        {
+            "name": "components/route.tpl",
+            "ctx": "@app.route(:path)\ndef :name():\n    :body\n"
+        },
+        {
+            "name": "components/sql_query.tpl",
+            "ctx": "def :name(connection):\n    query = \"\"\":query\"\"\"\n    with connection.cursor() as cursor:\n        cursor.execute(query)\n        return cursor.fetchall()\n"
+        }
+    ],
+
     "TREE": {
         "app.py": {},
         "readme.md": {},

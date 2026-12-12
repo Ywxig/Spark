@@ -115,13 +115,24 @@ Spark/
             "name": "main.cpp",
             "ctx": "#include <iostream>\n\nint main() {\n    return 0;\n}"
         }
+    ],
+
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\n:return_type :name(:params)\n{\n    :body\n}\n"
+        }
     ]
 }
 ```
 
 - `TREE` создаёт структуру. Объект — каталог, пустой объект `{}` — файл.
 - `FILES` заполняет файлы содержимым. Путь указывается относительно `_src_`.
-- Все секции, кроме `TREE` и `FILES`, попадают в `config.json` решения.
+- `TMPL_COMPONENT` создаёт файлы компонентов в корне решения — рядом с `_src_`,
+  а не внутри него. Обычно это шаблоны для команды `scaffold`, в которых
+  используются плейсхолдеры вида `:name`.
+- Все секции, кроме `TREE`, `FILES` и `TMPL_COMPONENT`, попадают в
+  `config.json` решения.
 
 ## Использование
 
@@ -138,6 +149,7 @@ make            # собрать проект
 | `./dist/main create <name> <template>` | Создать решение |
 | `./dist/main delete <name>` | Удалить решение |
 | `./dist/main import <dir>` | Импортировать каталог как JSON-шаблон |
+| `./dist/main scaffold <generator> <destination> [key=value ...]` | Сгенерировать файл из шаблона компонента |
 
 Псевдонимы команд задаются в `config.json` в секции `aliases`, например
 `ls` → `list`, `del`/`rm` → `delete`.
@@ -154,12 +166,21 @@ make            # собрать проект
 Solutions/
 └── MyProject/
     ├── config.json
+    ├── components/
+    │   └── function.tpl
     └── _src_/
         ├── main.cpp
         ├── include/
         │   └── utils.hpp
         └── src/
             └── utils.cpp
+```
+
+После создания решения компоненты можно использовать так:
+
+```bash
+./dist/main scaffold components/function.tpl _src_/utils.cpp \
+    :name=greet :return_type=void :params= :description=Greets_user :body=
 ```
 
 ## API

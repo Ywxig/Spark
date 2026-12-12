@@ -14,6 +14,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nfun :name(:params): :return_type {\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "Main.kt", "ctx": "fun main() {\n    println(\"hello world\")\n}" },
         { "name": "readme.md", "ctx": "# Kotlin Basic\n\nМинимальный шаблон Kotlin-проекта.\n\n## Сборка и запуск\n\n```\nkotlinc Main.kt -include-runtime -d main.jar\njava -jar main.jar\n```" },

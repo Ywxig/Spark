@@ -17,6 +17,13 @@
         }
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nfn :name(:params) -> :return_type {\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "Cargo.toml", "ctx": "[package]\nname = \"my_app\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\n" },
         { "name": "src/main.rs", "ctx": "fn main() {\n    println!(\"hello world\");\n}" },

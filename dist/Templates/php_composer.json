@@ -25,6 +25,21 @@
         ".dockerignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "<?php\n\n// :description\nfunction :name(:params): :return_type\n{\n    :body\n}\n"
+        },
+        {
+            "name": "components/sql_query.tpl",
+            "ctx": "<?php\n\nfunction :name(PDO $pdo): array\n{\n    $sql = ':query';\n\n    $stmt = $pdo->prepare($sql);\n    $stmt->execute();\n\n    return $stmt->fetchAll(PDO::FETCH_ASSOC);\n}\n"
+        },
+        {
+            "name": "components/request.tpl",
+            "ctx": "<?php\n\nfunction :name(): void\n{\n    $input = json_decode(file_get_contents('php://input'), true);\n\n    header('Content-Type: application/json');\n    echo json_encode([\n        'status' => 'ok',\n        'data' => $input,\n    ]);\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "composer.json", "ctx": "{\n    \"name\": \"example/app\",\n    \"description\": \"My PHP app\",\n    \"type\": \"project\",\n    \"require\": {\n        \"php\": \">=8.1\"\n    },\n    \"require-dev\": {\n        \"phpunit/phpunit\": \"^10.0\"\n    },\n    \"autoload\": {\n        \"psr-4\": {\n            \"App\\\\\": \"src/\"\n        }\n    },\n    \"autoload-dev\": {\n        \"psr-4\": {\n            \"Tests\\\\\": \"tests/\"\n        }\n    }\n}" },
         { "name": "src/App.php", "ctx": "<?php\n\nnamespace App;\n\nclass App\n{\n    public function run(): string\n    {\n        return \"hello world\";\n    }\n}" },

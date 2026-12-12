@@ -15,6 +15,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nfunc :name(:params) :return_type {\n\t:body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.go", "ctx": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello world\")\n}" },
         { "name": "go.mod", "ctx": "module myapp\n\ngo 1.21" },

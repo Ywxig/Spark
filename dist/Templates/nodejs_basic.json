@@ -17,6 +17,17 @@
         ".dockerignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nfunction :name(:params) {\n    :body\n}\n"
+        },
+        {
+            "name": "components/sql_query.tpl",
+            "ctx": "async function :name(db) {\n    const query = `:query`;\n    const [rows] = await db.execute(query);\n    return rows;\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "index.js", "ctx": "console.log('hello world');" },
         { "name": "package.json", "ctx": "{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"main\": \"index.js\"\n}" },

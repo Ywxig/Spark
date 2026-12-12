@@ -20,6 +20,21 @@
         ".dockerignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\nexport function :name(:params): :return_type {\n    :body\n}\n"
+        },
+        {
+            "name": "components/route.tpl",
+            "ctx": "app.:method(':path', (req, res) => {\n    :body\n});\n"
+        },
+        {
+            "name": "components/sql_query.tpl",
+            "ctx": "export async function :name(db: { execute: (sql: string) => Promise<[unknown[], unknown]> }) {\n    const query = `:query`;\n    const [rows] = await db.execute(query);\n    return rows;\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "package.json", "ctx": "{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\",\n    \"dev\": \"ts-node src/index.ts\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.4.0\",\n    \"ts-node\": \"^10.9.0\",\n    \"@types/node\": \"^20.0.0\"\n  }\n}" },
         { "name": "tsconfig.json", "ctx": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"CommonJS\",\n    \"outDir\": \"dist\",\n    \"rootDir\": \"src\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}" },

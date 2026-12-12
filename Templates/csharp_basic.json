@@ -15,6 +15,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\npublic :return_type :name(:params)\n{\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "Program.cs", "ctx": "using System;\n\nclass Program\n{\n    static void Main(string[] args)\n    {\n        Console.WriteLine(\"hello world\");\n    }\n}" },
         { "name": "App.csproj", "ctx": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net8.0</TargetFramework>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <Nullable>enable</Nullable>\n  </PropertyGroup>\n</Project>" },

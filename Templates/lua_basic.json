@@ -14,6 +14,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "-- :description\nfunction :name(:params)\n    :body\nend\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.lua", "ctx": "print(\"hello world\")" },
         { "name": "readme.md", "ctx": "# Lua Basic\n\nМинимальный шаблон Lua-скрипта.\n\n## Запуск\n\n```\nlua main.lua\n```" },

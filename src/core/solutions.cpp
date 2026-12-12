@@ -20,6 +20,20 @@ fs::path solution_dir(const AppConfig& config, const std::string& name) {
     return config.solutions_dir / name;
 }
 
+void build_components_templates(const fs::path& dir, const json& template_component) {
+    for (const auto& entry : template_component) {
+        fs::path target = safe_path(dir, entry.at("name").get<std::string>());
+
+        fs::create_directories(target.parent_path());
+
+        std::ofstream file(target);
+        if (!file)
+            throw std::runtime_error("ERROR_CANNOT_CREATE_COMPONENT_FILE");
+
+        file << entry.value("ctx", "");
+    }
+}
+
 void build_tree(const json& tree, const fs::path& base) {
     for (const auto& [name, node] : tree.items()) {
         fs::path current = base / name;
@@ -73,9 +87,13 @@ void create_solution(const AppConfig& config, const std::string& name, const std
         }
     }
 
+    // Компоненты решения лежат не в _src_, а на уровень выше — в корне решения.
+    if (tmpl.contains("TMPL_COMPONENT"))
+        build_components_templates(dir, tmpl["TMPL_COMPONENT"]);
+
     json solution_config;
     for (const auto& [key, value] : tmpl.items()) {
-        if (key != "TREE" && key != "FILES")
+        if (key != "TREE" && key != "FILES" && key != "TMPL_COMPONENT")
             solution_config[key] = value;
     }
 

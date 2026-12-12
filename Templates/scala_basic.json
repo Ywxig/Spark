@@ -14,6 +14,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\ndef :name(:params): :return_type = {\n  :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "Main.scala", "ctx": "object Main {\n  def main(args: Array[String]): Unit = {\n    println(\"hello world\")\n  }\n}" },
         { "name": "readme.md", "ctx": "# Scala Basic\n\nМинимальный шаблон Scala-проекта.\n\n## Запуск\n\n```\nscala Main.scala\n```" },

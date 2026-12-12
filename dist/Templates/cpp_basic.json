@@ -15,6 +15,13 @@
         "Makefile": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "// :description\n:return_type :name(:params)\n{\n    :body\n}\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.cpp", "ctx": "#include <iostream>\n\nint main() {\n    std::cout << \"hello world\" << std::endl;\n    return 0;\n}" },
         { "name": "readme.md", "ctx": "# C++ Basic\n\nMinimal C++ project template." },

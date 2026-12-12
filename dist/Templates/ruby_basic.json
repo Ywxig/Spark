@@ -15,6 +15,13 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "# :description\ndef :name(:params)\n  :body\nend\n"
+        }
+    ],
+
     "FILES": [
         { "name": "main.rb", "ctx": "puts 'hello world'" },
         { "name": "Gemfile", "ctx": "source 'https://rubygems.org'\n\n# gem 'rails'\n" },

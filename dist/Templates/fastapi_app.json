@@ -17,6 +17,21 @@
         ".gitignore": {}
     },
 
+    "TMPL_COMPONENT": [
+        {
+            "name": "components/function.tpl",
+            "ctx": "def :name(:params) -> :return_type:\n    \"\"\":description\"\"\"\n    :body\n"
+        },
+        {
+            "name": "components/route.tpl",
+            "ctx": "@app.:method(':path')\ndef :name():\n    :body\n"
+        },
+        {
+            "name": "components/sql_query.tpl",
+            "ctx": "def :name(connection):\n    query = \"\"\":query\"\"\"\n    with connection.cursor() as cursor:\n        cursor.execute(query)\n        return cursor.fetchall()\n"
+        }
+    ],
+
     "FILES": [
         { "name": "app.py", "ctx": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get('/')\ndef index():\n    return {'message': 'hello world'}" },
         { "name": "requirements.txt", "ctx": "fastapi\nuvicorn[standard]\n" },
