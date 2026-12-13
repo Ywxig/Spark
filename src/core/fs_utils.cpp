@@ -11,6 +11,16 @@ using json = nlohmann::json;
 #include <cstdio>
 #include <cstdint>
 #include <string>
+#include <iostream>
+
+static bool validate_path(const fs::path& path) {
+    for (auto p : path) {
+        if (p == "..") {
+            return false;
+        }
+    }
+    return true;
+}
 
 std::string format_size(std::uintmax_t bytes) {
     const char* units[] = {"B", "KiB", "MiB", "GiB", "TiB"};
@@ -32,13 +42,18 @@ std::string format_size(std::uintmax_t bytes) {
 }
 
 uintmax_t count_size(fs::path path) {
-    std::uintmax_t size = fs::file_size(path); // размер в байтах
-    return (uintmax_t)size;
+    if (validate_path(path)) {
+        std::uintmax_t size = fs::file_size(path); // размер в байтах
+        return (uintmax_t)size;
+    }
+    return 0;
 }
 
 std::uintmax_t count_dir_size(const fs::path& dir) {
     std::uintmax_t total = 0;
     std::error_code ec;
+
+    if (!validate_path(dir)) return 0;
 
     auto opts = fs::directory_options::skip_permission_denied;
     for (fs::recursive_directory_iterator it(dir, opts, ec), end; it != end; it.increment(ec)) {
