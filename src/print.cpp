@@ -13,6 +13,45 @@
 
 using namespace std;
 
+namespace {
+
+// Максимальная ширина колонки с описанием (в символах).
+constexpr size_t kDescriptionWidth = 40;
+
+// Длина в символах, а не в байтах (кириллица в UTF-8 = 2 байта на букву):
+// считаем только байты, которые не являются "продолжением" символа.
+size_t displayLength(const string& s) {
+    size_t len = 0;
+    for (unsigned char c : s) {
+        if ((c & 0xC0) != 0x80) ++len;
+    }
+    return len;
+}
+
+// Обрезает строку до maxWidth символов, добавляя многоточие.
+string truncate(const string& s, size_t maxWidth) {
+    if (displayLength(s) <= maxWidth) {
+        return s;
+    }
+
+    size_t width = 0;
+    size_t pos = 0;
+    while (pos < s.size() && width + 1 < maxWidth) {
+        const unsigned char c = static_cast<unsigned char>(s[pos]);
+        size_t len = 1;
+        if ((c & 0xE0) == 0xC0) len = 2;
+        else if ((c & 0xF0) == 0xE0) len = 3;
+        else if ((c & 0xF8) == 0xF0) len = 4;
+
+        pos += len;
+        ++width;
+    }
+
+    return s.substr(0, pos) + "…";
+}
+
+} // namespace
+
 template <size_t ColsCount>
 class Table {
 public:
@@ -49,16 +88,6 @@ public:
 
 private:
     using Widths = array<size_t, ColsCount>;
-
-    // Длина в символах, а не в байтах (кириллица в UTF-8 = 2 байта на букву):
-    // считаем только байты, которые не являются "продолжением" символа.
-    static size_t displayLength(const string& s) {
-        size_t len = 0;
-        for (unsigned char c : s) {
-            if ((c & 0xC0) != 0x80) ++len;
-        }
-        return len;
-    }
 
     // Ширина колонки = самая длинная ячейка (шапка + все строки).
     Widths columnWidths() const {
@@ -111,19 +140,33 @@ private:
     vector<Row> rows_;
 };
 
-void print_sizes_table(const AppConfig& config, const vector<string>& names) {
-    Table<2> table(0, 0, {"Dir", "Size"});
+// Табличное представление решений: имя | язык | размер | описание.
+void print_solution_info_table(const AppConfig& config, const vector<string>& names) {
+    Table<4> table(0, 0, {"Name", "Language", "Size", "Description"});
 
     std::uintmax_t total = 0;
     for (const string& name : names) {
         const std::uintmax_t size = count_dir_size(config.solutions_dir / name);
         total += size;
-        table.addRow({name, format_size(size)});
+
+        string lang = solution_language(config, name);
+        if (lang == "cpp") {
+            lang = "C++";
+        } if (lang == "cs"){
+            lang = "C#";
+        }
+
+        table.addRow({
+            name,
+            lang,
+            format_size(size),
+            truncate(solution_description(config, name), kDescriptionWidth),
+        });
     }
 
-    // Итоговую строку показываем только когда директорий несколько.
+    // Итоговую строку показываем только когда решений несколько.
     if (names.size() > 1) {
-        table.addRow({"Всего", format_size(total)});
+        table.addRow({"Total: ", "", format_size(total), ""});
     }
 
     table.render();

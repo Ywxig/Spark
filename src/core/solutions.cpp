@@ -55,7 +55,48 @@ std::vector<std::string> list_solutions(const AppConfig& config) {
 }
 
 std::string solution_description(const AppConfig& config, const std::string& name) {
-    return read_description(config.solutions_dir / name / "config.json", "Description", "Solution config not found");
+    const fs::path path = config.solutions_dir / name / "config.json";
+
+    // В новых решениях ключи в нижнем регистре, в старых — с заглавной.
+    std::string description = read_description(path, "description", "");
+    if (description.empty() || description == "No description")
+        description = read_description(path, "Description", "");
+
+    if (description.empty() || description == "No description")
+        return "No description";
+
+    return description;
+}
+
+std::string solution_language(const AppConfig& config, const std::string& name) {
+    const fs::path path = config.solutions_dir / name / "config.json";
+
+    try {
+        std::ifstream file(path);
+        if (!file)
+            return "unknown";
+
+        json data;
+        file >> data;
+
+        for (const char* key : {"CONFIGURATION", "Configuration"}) {
+            if (data.contains(key) && data[key].is_object() &&
+                data[key].contains("language") && data[key]["language"].is_string()) {
+                std::string language = data[key]["language"].get<std::string>();
+                if (!language.empty())
+                    return language;
+            }
+        }
+
+        if (data.contains("language") && data["language"].is_string()) {
+            std::string language = data["language"].get<std::string>();
+            if (!language.empty())
+                return language;
+        }
+    } catch (const std::exception&) {
+    }
+
+    return "unknown";
 }
 
 void create_solution(const AppConfig& config, const std::string& name, const std::string& template_name) {

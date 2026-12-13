@@ -62,8 +62,7 @@ static int handle_ls(const AppConfig& config, const vector<string>& tokens) {
         for (const auto& name : list_templates(config))
             cout << echo(" <cyan> " + name + " <reset> - " + template_description(config, name)) << '\n';
     } else {
-        for (const auto& name : list_solutions(config))
-            cout << echo(" <cyan> " + name + " <reset> - " + solution_description(config, name)) << '\n';
+        print_solution_info_table(config, list_solutions(config));
     }
 
     return 0;
@@ -254,9 +253,9 @@ static int handle_scaffold(const vector<string>& tokens) {
 
 int handle_size(const AppConfig& config, const vector<string>& tokens){
 
-    // Без аргумента показываем размеры всех решений.
+    // Без аргумента показываем таблицу всех решений.
     if (tokens.size() < 2) {
-        print_sizes_table(config, list_solutions(config));
+        print_solution_info_table(config, list_solutions(config));
         return 0;
     }
 
@@ -266,7 +265,7 @@ int handle_size(const AppConfig& config, const vector<string>& tokens){
         return 1;
     }
 
-    print_sizes_table(config, {tokens[1]});
+    print_solution_info_table(config, {tokens[1]});
     return 0;
 }
 
