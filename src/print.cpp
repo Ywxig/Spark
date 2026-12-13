@@ -77,13 +77,13 @@ public:
     void render() const {
         const auto widths = columnWidths();
 
-        printSeparator(widths);
+        //printSeparator(widths);
         printRowHead(head_, widths);
-        printSeparator(widths);
+        //printSeparator(widths);
         for (const auto& row : rows_) {
             printRow(row, widths);
         }
-        printSeparator(widths);
+        //printSeparator(widths);
     }
 
 private:
@@ -103,31 +103,31 @@ private:
         return widths;
     }
 
-    // +-------+-----+
-    void printSeparator(const Widths& widths) const {
-        cout << '+';
-        for (size_t w : widths) {
-            cout << string(w + 2, '-') << '+';
-        }
-        cout << '\n';
-    }
+    // // +-------+-----+
+    // void printSeparator(const Widths& widths) const {
+    //     cout << '+';
+    //     for (size_t w : widths) {
+    //         cout << string(w + 2, '-') << '+';
+    //     }
+    //     cout << '\n';
+    // }
 
     // | имя   | возраст  |
     void printRowHead(const Row& row, const Widths& widths) const {
-        cout << '|';
+        //cout << '|';
         for (size_t i = 0; i < ColsCount; ++i) {
             const size_t padding = widths[i] - displayLength(row[i]);
-            cout << ' ' << echo("<yellow>" + row[i] + string(padding, ' ')) << " |";
+            cout << ' ' << echo("<yellow>" + row[i] + string(padding, ' ')) << " ";
         }
         cout << '\n';
     }
 
     // | Аня   | 20  |
     void printRow(const Row& row, const Widths& widths) const {
-        cout << '|';
+        // cout << '|';
         for (size_t i = 0; i < ColsCount; ++i) {
             const size_t padding = widths[i] - displayLength(row[i]);
-            cout << ' ' << row[i] << string(padding, ' ') << " |";
+            cout << ' ' << row[i] << string(padding, ' ') << " ";
         }
         cout << '\n';
     }
