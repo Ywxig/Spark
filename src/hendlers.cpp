@@ -9,11 +9,13 @@
 #include <vector>
 #include <filesystem>
 
+#include "core/includes/fs_utils.hpp"
 #include "includes/colorise.hpp"
 #include "core/includes/config.hpp"
 #include "core/includes/templates.hpp"
 #include "core/includes/solutions.hpp"
 #include "core/includes/generator.hpp"
+#include "includes/print.hpp"
 
 using namespace std;
 
@@ -250,6 +252,24 @@ static int handle_scaffold(const vector<string>& tokens) {
     return 0;
 }
 
+int handle_size(const AppConfig& config, const vector<string>& tokens){
+
+    // Без аргумента показываем размеры всех решений.
+    if (tokens.size() < 2) {
+        print_sizes_table(config, list_solutions(config));
+        return 0;
+    }
+
+    const std::filesystem::path root_solution = config.solutions_dir / tokens[1];
+    if (!std::filesystem::is_directory(root_solution)) {
+        cout << echo("<red> Solution not found: <reset> " + tokens[1]) << '\n';
+        return 1;
+    }
+
+    print_sizes_table(config, {tokens[1]});
+    return 0;
+}
+
 int handle_command(const string& command) {
     vector<string> tokens = tokenize(command);
     if (tokens.empty()) {
@@ -284,6 +304,9 @@ int handle_command(const string& command) {
         }
         if (cmd == "scaffold") {
             return handle_scaffold(tokens);
+        }
+        if (cmd == "size") {
+            return handle_size(config, tokens);
         }
 
         cout << echo("<red>Unknown command:<reset> " + cmd) << '\n';

@@ -8,6 +8,56 @@
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
+#include <cstdio>
+#include <cstdint>
+#include <string>
+
+std::string format_size(std::uintmax_t bytes) {
+    const char* units[] = {"B", "KiB", "MiB", "GiB", "TiB"};
+    int unit_idx = 0;
+    double size = static_cast<double>(bytes);
+
+    while (size >= 1024.0 && unit_idx < 4) {
+        size /= 1024.0;
+        ++unit_idx;
+    }
+
+    char buf[64];
+    if (unit_idx == 0) {
+        std::snprintf(buf, sizeof(buf), "%llu B", static_cast<unsigned long long>(bytes));
+    } else {
+        std::snprintf(buf, sizeof(buf), "%.2f %s", size, units[unit_idx]);
+    }
+    return std::string(buf);
+}
+
+uintmax_t count_size(fs::path path) {
+    std::uintmax_t size = fs::file_size(path); // размер в байтах
+    return (uintmax_t)size;
+}
+
+std::uintmax_t count_dir_size(const fs::path& dir) {
+    std::uintmax_t total = 0;
+    std::error_code ec;
+
+    auto opts = fs::directory_options::skip_permission_denied;
+    for (fs::recursive_directory_iterator it(dir, opts, ec), end; it != end; it.increment(ec)) {
+        if (ec) {
+            ec.clear();
+            continue;
+        }
+        if (it->is_regular_file(ec) && !ec) {
+            auto sz = it->file_size(ec);
+            if (!ec) {
+                total += sz;
+            }
+        }
+        ec.clear();
+    }
+
+    return total;
+}
+
 namespace Config {
 
 json read_json(const fs::path& path, const char* not_found_error, const char* parse_error) {
