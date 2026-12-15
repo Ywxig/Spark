@@ -10,45 +10,30 @@
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        // если нет аргументов то пусть spark откроет интерактивный режим
         interactiveMain();
+        return 0;
     }
 
     const std::string option = argv[1];
 
-    // инициализация
-    // пока что просто добавления аляса по адресу второго аргумента
     if (option == "init") {
-            std::cout << "init spark to: " << (argc > 2 ? argv[2] : "default") << std::endl;
+        std::string path = argc > 2 ? argv[2] : "default";
+        std::cout << "Initializing Spark at: " << path << "\n";
+        std::cout << "Executable directory: " << Config::executable_dir().string() << "\n";
 
-            // Пример добавления алиаса в файл (например, в example.txt или ваш конфиг оболочки)
-            std::ofstream file(argv[2], std::ios::app);
-
-            // Вызываем функцию executable_dir() из пространства имен Config и переводим в string
-            std::cout << Config::executable_dir().string() << std::endl;
-
-            if (file.is_open()) {
-                // Исправлено экранирование кавычек для алиаса
-                file << "alias spark=\"" << Config::executable_dir().string() << "/main\"\n";
-                file.close();
-                std::cout << "SUCCES!" << std::endl;
-            } else {
-                std::cerr << "Err!!!." << std::endl;
-            }
-
-            return 0;
+        std::ofstream file(path, std::ios::app);
+        if (file.is_open()) {
+            file << "alias spark=\"" << Config::executable_dir().string() << "\"/main\n";
+            file.close();
+            std::cout << "Success!\n";
+        } else {
+            std::cerr << "Failed to open file\n";
         }
+        return 0;
+    }
 
     if (option == "-i") {
-        std::cout << "Open interactive mode..." << std::endl;
-        if (argc > 2) {
-            std::string command = argv[2];
-            if (command == "open") {
-                interactiveOpen();
-            } else if (command == "create") {
-                interectiveCreate();
-            }
-        }
+        std::cout << "Interactive mode...\n";
         interactiveMain();
         return 0;
     }
@@ -69,14 +54,13 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Собираем команду обратно в строку и отдаём единому обработчику.
+    // Собираем остаток аргументов в строку
     std::string command = option;
     for (int i = 2; i < argc; ++i) {
-        command += ' ';
-        command += argv[i];
+        command += ' ' + argv[i];
     }
 
-    // handle_command сам печатает причину ошибки, поэтому здесь только код возврата.
+    // handle_command обрабатывает команду и возвращает код ошибки
     if (handle_command(command) == 1) {
         return 1;
     }

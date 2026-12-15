@@ -16,7 +16,7 @@ using json = nlohmann::json;
 static bool validate_path(const fs::path& path) {
     std::string string_path = path.string();
     for (auto p : path) {
-        if (p == ".." || p == p.root_path()) {
+        if (p == ".." || path == path.root_path()) {
             std::cerr << "Error: CommandSizeOutOfBounds" ;
             exit(1);
         }
