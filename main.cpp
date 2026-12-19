@@ -57,7 +57,8 @@ int main(int argc, char* argv[]) {
     // Собираем остаток аргументов в строку
     std::string command = option;
     for (int i = 2; i < argc; ++i) {
-        command += ' ' + argv[i];
+        command += ' ';
+        command += argv[i];
     }
 
     // handle_command обрабатывает команду и возвращает код ошибки
