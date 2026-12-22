@@ -9,7 +9,6 @@
 #include <vector>
 #include <filesystem>
 
-#include "core/includes/fs_utils.hpp"
 #include "includes/colorise.hpp"
 #include "core/includes/config.hpp"
 #include "core/includes/templates.hpp"
