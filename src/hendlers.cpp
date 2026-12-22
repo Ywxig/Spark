@@ -1,20 +1,12 @@
 #include "includes/hendlers.hpp"
 
-#include <cstdlib>
-#include <exception>
-#include <fstream>
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <vector>
-#include <filesystem>
-
 #include "includes/colorise.hpp"
 #include "core/includes/config.hpp"
 #include "core/includes/templates.hpp"
 #include "core/includes/solutions.hpp"
 #include "core/includes/generator.hpp"
 #include "includes/print.hpp"
+
 
 using namespace std;
 

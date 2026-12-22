@@ -3,6 +3,7 @@
 #include <fstream>
 
 #include "src/includes/colorise.hpp"
+#include "src/includes/data.hpp"
 #include "src/includes/hendlers.hpp"
 #include "src/core/includes/config.hpp"
 #include "src/includes/interactive.hpp"
@@ -62,7 +63,7 @@ int main(int argc, char* argv[]) {
     }
 
     // handle_command обрабатывает команду и возвращает код ошибки
-    if (handle_command(command) == 1) {
+    if (timer([&] { return handle_command(command); }) == 1) {
         return 1;
     }
 
