@@ -20,3 +20,11 @@ Data data() {
 
     return current;
 }
+
+TimePoint time_now() {
+    return std::chrono::steady_clock::now();
+}
+
+double time_diff(const TimePoint& start, const TimePoint& end) {
+    return std::chrono::duration<double, std::milli>(end - start).count();
+}
