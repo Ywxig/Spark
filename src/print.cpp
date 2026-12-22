@@ -160,7 +160,10 @@ void print_solution_info_table(const AppConfig& config, const vector<string>& na
             lang = "HTML";
         } if (lang == "css"){
             lang = "CSS";
+        } if (lang == "unknown"){
+            lang = "-";
         }
+
 
 
         table.addRow({
