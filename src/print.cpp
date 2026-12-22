@@ -154,7 +154,14 @@ void print_solution_info_table(const AppConfig& config, const vector<string>& na
             lang = "C++";
         } if (lang == "cs"){
             lang = "C#";
+        } if (lang == "php"){
+            lang = "PHP";
+        } if (lang == "html"){
+            lang = "HTML";
+        } if (lang == "css"){
+            lang = "CSS";
         }
+
 
         table.addRow({
             name,
