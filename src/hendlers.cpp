@@ -1,4 +1,6 @@
 #include "includes/hendlers.hpp"
+#include "core/includes/fs_utils.hpp"
+#include "core/includes/generator.hpp"
 
 using namespace std;
 
@@ -172,13 +174,26 @@ static filesystem::path solution_root() {
 
 static int handle_scaffold(const vector<string>& tokens) {
     if (tokens.size() < 3) {
-        cout << "Error: gen requires <generator> <destination> [placeholder=value ...].\n";
+        cout << "Error: gen requires <generator> <destination | [show, placeholders]> [placeholder=value ...].\n";
         return 1;
     }
 
     const string& generator_name = tokens[1];
     const string& destination_arg = tokens[2];
+    if (tokens[2] == "placeholders" || tokens[2] == "-p") {
+        const filesystem::path generator = solution_root() / "components" /  generator_name;
+        std::vector<std::string>placeholders = Generator::list_placeholders(Config::read_file(generator));
+        for (auto placeholder : placeholders) {
+            std::cout << placeholder << std::endl;
+        }
+        return 0;
+    }
 
+    if (tokens[2] == "show" || tokens[2] == "-s") {
+        const filesystem::path generator = solution_root() / "components" /  generator_name;
+        std::cout << Config::read_file(generator) << std::endl;
+        return 0;
+    }
     // Собираем все пары <плейсхолдер>=<значение>.
     // Пример: :name=Ywxig -> params[":name"] = "Ywxig"
     Generator::Params params;

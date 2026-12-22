@@ -4,6 +4,7 @@
 #include <filesystem>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace Generator {
 
@@ -16,6 +17,10 @@ struct pairOfPlaceholderValue {
 };
 
 pairOfPlaceholderValue get_pair(const std::string& pair);
+
+// Возвращает уникальные плейсхолдеры из текста в порядке их появления.
+// Каждый элемент включает ведущее двоеточие, например ":name".
+std::vector<std::string> list_placeholders(const std::string& text);
 
 std::string render(const std::string& text, const Params& params);
 

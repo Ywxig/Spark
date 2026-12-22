@@ -6,6 +6,7 @@
 #include <cctype>
 #include <fstream>
 #include <stdexcept>
+#include <unordered_set>
 
 #include "includes/config.hpp"   // тот самый заголовок с namespace Config
 
@@ -26,6 +27,31 @@ pairOfPlaceholderValue get_pair(const std::string& pair) {
         throw std::runtime_error("Empty name of placeholder: " + pair);
 
     return { pair.substr(0, eq), pair.substr(eq + 1) };
+}
+
+std::vector<std::string> list_placeholders(const std::string& text) {
+    std::vector<std::string> result;
+    std::unordered_set<std::string> seen;
+
+    const size_t n = text.size();
+    size_t i = 0;
+    while (i < n) {
+        bool starts = text[i] == ':' && i + 1 < n && is_ident(text[i + 1]) &&
+                      (i == 0 || (!is_ident(text[i - 1]) && text[i - 1] != ':'));
+        if (!starts) {
+            ++i;
+            continue;
+        }
+
+        size_t j = i + 1;
+        while (j < n && is_ident(text[j])) ++j;
+
+        std::string name = text.substr(i, j - i);
+        if (seen.insert(name).second)
+            result.push_back(std::move(name));
+        i = j;
+    }
+    return result;
 }
 
 std::string render(const std::string& text, const Params& params) {

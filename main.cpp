@@ -49,7 +49,11 @@ int main(int argc, char* argv[]) {
             " <yellow> delete <reset> <name>                                              Delete a solution\n"
             " <yellow> import <reset> <operation>                                         Import dir with files as template for using in future\n"
             " <yellow> config <reset> [open | show]                                       Open or View config file\n"
+            "\n"
             " <yellow> scaffold <reset> <generator> <destination> [placeholder=value...]  Generate code from a template\n"
+            " <yellow> scaffold <reset> <generator> [-p]                                  For show list of placeholders\n"
+            " <yellow> scaffold <reset> <generator> [-s]                                  For show content of generator\n"
+            "\n"
             " <yellow> size <reset> [name]                                                Show size of solutions\n"
             " <yellow> -i <reset> <operation>                                             Execute operation in interactive mode\n") << '\n';
         return 1;
