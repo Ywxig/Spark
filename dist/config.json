@@ -1,7 +1,7 @@
 {
     "SOLUTION_DIR" : "/home/dima/Documents/Spark/Spark/Solutions/",
     "CODE_TEMPLATE_DIR" : "/home/dima/Documents/Spark/Spark/Solutions/SolutionD/_src_/dist/Templates",
-    "OPEN_IN_IDE_CMD" : "dev.zed.Zed -e",
+    "OPEN_IN_IDE_CMD" : "zeditor -e",
 
     "aliases" : {
       "list" : ["ls"],
