@@ -112,7 +112,7 @@ static int handle_config(const AppConfig& config, const vector<string>& tokens) 
     const string& mode = tokens[1];
     const filesystem::path path = Config::executable_dir() / "config.json";
 
-    if (mode == "view") {
+    if (mode == "show") {
         ifstream file(path);
         if (!file) {
             cout << echo("<red>Cannot read config:<reset> " + path.string()) << '\n';
