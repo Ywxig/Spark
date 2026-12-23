@@ -1,4 +1,5 @@
 #include "includes/hendlers.hpp"
+#include "includes/journal.hpp"
 #include "core/includes/fs_utils.hpp"
 #include "core/includes/generator.hpp"
 
@@ -246,6 +247,44 @@ static int handle_scaffold(const vector<string>& tokens) {
 
     Generator::scaffold_file(generator, dest, params);
     cout << echo("Generated: " + dest.string()) << '\n';
+
+    const filesystem::path root = solution_root();
+    if (filesystem::is_directory(root / "_src_")) {
+        Journal::log_action(root, "scaffold",
+                            "generator: " + generator_name + ", destination: " + dest.string());
+    }
+    return 0;
+}
+
+static int handle_journal(const AppConfig& config, const vector<string>& tokens) {
+    if (tokens.size() < 2) {
+        cout << "Error: journal requires a solution name.\n";
+        for (const auto& name : list_solutions(config))
+            cout << echo(" <cyan> " + name + " <reset> - " + solution_description(config, name)) << '\n';
+        return 1;
+    }
+
+    Config::validate_name(tokens[1]);
+    const filesystem::path dir = config.solutions_dir / tokens[1];
+    if (!filesystem::is_directory(dir)) {
+        cout << echo("<red>Solution not found:<reset> " + tokens[1]) << '\n';
+        return 1;
+    }
+
+    const vector<Journal::Entry> entries = Journal::read_entries(dir);
+    if (entries.empty()) {
+        cout << "Journal is empty.\n";
+        return 0;
+    }
+
+    for (const auto& entry : entries) {
+        cout << echo(" <cyan>" + Journal::time_ago(entry.timestamp) + " <reset>")
+             << " | " << entry.action;
+        if (!entry.details.empty())
+            cout << " - " << entry.details;
+        cout << '\n';
+    }
+
     return 0;
 }
 
@@ -304,6 +343,9 @@ int handle_command(const string& command) {
         }
         if (cmd == "size") {
             return handle_size(config, tokens);
+        }
+        if (cmd == "journal") {
+            return handle_journal(config, tokens);
         }
 
         cout << echo("<red>Unknown command:<reset> " + cmd) << '\n';

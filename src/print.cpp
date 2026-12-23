@@ -10,6 +10,7 @@
 #include "includes/print.hpp"
 #include "core/includes/fs_utils.hpp"
 #include "core/includes/solutions.hpp"
+#include "includes/journal.hpp"
 
 using namespace std;
 
@@ -140,14 +141,21 @@ private:
     vector<Row> rows_;
 };
 
-// Табличное представление решений: имя | язык | размер | описание.
+// Табличное представление решений: имя | язык | размер | описание | последняя активность.
 void print_solution_info_table(const AppConfig& config, const vector<string>& names) {
-    Table<4> table(0, 0, {"Name", "Language", "Size", "Description"});
+    Table<5> table(0, 0, {"Name", "Language", "Size", "Description", "Last activity"});
 
     std::uintmax_t total = 0;
     for (const string& name : names) {
-        const std::uintmax_t size = count_dir_size(config.solutions_dir / name);
+        const filesystem::path dir = config.solutions_dir / name;
+        const std::uintmax_t size = count_dir_size(dir);
+        const vector<Journal::Entry> entries = Journal::read_entries(dir);
         total += size;
+
+        string last_activity = "-";
+        if (!entries.empty()) {
+            last_activity = Journal::time_ago(entries.back().timestamp);
+        }
 
         string lang = solution_language(config, name);
         if (lang == "cpp") {
@@ -164,19 +172,18 @@ void print_solution_info_table(const AppConfig& config, const vector<string>& na
             lang = "-";
         }
 
-
-
         table.addRow({
             name,
             lang,
             format_size(size),
             truncate(solution_description(config, name), kDescriptionWidth),
+            last_activity,
         });
     }
 
     // Итоговую строку показываем только когда решений несколько.
     if (names.size() > 1) {
-        table.addRow({"Total: ", "", format_size(total), ""});
+        table.addRow({"Total: ", "", format_size(total), "", ""});
     }
 
     table.render();

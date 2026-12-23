@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "../includes/colorise.hpp"
+#include "../includes/journal.hpp"
 #include "includes/fs_utils.hpp"
 
 namespace fs = std::filesystem;
@@ -140,15 +141,22 @@ void create_solution(const AppConfig& config, const std::string& name, const std
 
     std::ofstream file(dir / "config.json");
     file << solution_config.dump(4);
+    file.close();
+
+    Journal::log_action(dir, "create", "template: " + template_name);
 }
 
 void open_solution(const AppConfig& config, const std::string& name) {
-    fs::path src = solution_dir(config, name) / "_src_";
+    fs::path dir = solution_dir(config, name);
+    fs::path src = dir / "_src_";
 
+    Journal::log_action(dir, "open", "opened in IDE");
     std::cout << echo("Opening solution in IDE...") << '\n';
     std::system((config.open_cmd + " " + src.string()).c_str());
 }
 
 void delete_solution(const AppConfig& config, const std::string& name) {
-    fs::remove_all(solution_dir(config, name));
+    fs::path dir = solution_dir(config, name);
+    Journal::log_action(dir, "delete", "solution deleted");
+    fs::remove_all(dir);
 }

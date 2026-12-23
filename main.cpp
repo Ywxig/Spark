@@ -55,6 +55,7 @@ int main(int argc, char* argv[]) {
             " <yellow> scaffold <reset> <generator> [-s]                                  For show content of generator\n"
             "\n"
             " <yellow> size <reset> [name]                                                Show size of solutions\n"
+            " <yellow> journal <reset> <name>                                              Show solution action journal\n"
             " <yellow> -i <reset> <operation>                                             Execute operation in interactive mode\n") << '\n';
         return 1;
     }
